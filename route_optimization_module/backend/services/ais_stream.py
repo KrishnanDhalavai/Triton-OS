@@ -6,7 +6,15 @@ from typing import Dict, Any
 
 logger = logging.getLogger(__name__)
 
-AISSTREAM_API_KEY = "972ea8678eb2082db98b2fdbb4643c1cbe171ce7"
+import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+AISSTREAM_API_KEY = os.getenv("AISSTREAM_API_KEY")
+if not AISSTREAM_API_KEY:
+    raise ValueError("AISSTREAM_API_KEY environment variable is not set")
 AISSTREAM_URL = "wss://stream.aisstream.io/v0/stream"
 
 # In-memory cache for live ships
